@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>aham</title>
+
+<style>
+body {
+  background: black;
+  color: #00ffcc;
+  font-family: monospace;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* TEXTO DE CIMA */
+#titulo {
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+/* CAIXA */
+#caixa {
+  background: #111;
+  padding: 30px 50px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* TEXTO AHAM */
+#aham {
+  font-size: 60px;
+}
+
+/* HOVER */
+#caixa:hover {
+  transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div id="titulo">aperta saporra aqui
+  abaixo</div>
+
+<div id="caixa">
+  <div id="aham">aham</div>
+</div>
+
+<script>
+const el = document.getElementById("aham");
+const caixa = document.getElementById("caixa");
+
+const variacoes = [
+  "aham", "AHAM", "aHaM", "aham...", "aham 😐", "aham 😈",
+  "aham???", "aham!!!", "aham 😴", "aham 😎",
+  "ɐɥɐɯ", "maha", "a̷h̷a̷m̷", "🅐🅗🅐🅜"
+];
+
+caixa.onclick = () => {
+  const random = variacoes[Math.floor(Math.random() * variacoes.length)];
+  el.innerText = random;
+
+  el.style.fontSize = (50 + Math.random() * 40) + "px";
+  el.style.color = `hsl(${Math.random()*360}, 100%, 60%)`;
+};
+</script>
+
+</body>
+</html>
